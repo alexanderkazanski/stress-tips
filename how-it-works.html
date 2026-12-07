@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How it works — Daily Calm</title>
+<meta name="description" content="How the Daily Calm email series works, and the calm apps it introduces you to.">
+<style>
+:root{--bg:#f8f7f2;--ink:#2b2a26;--sub:#7d7a6c;--line:#e2e0d4;--card:#fffefb;--accent:#6f8460;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1b;--ink:#f1efe6;--sub:#a5a292;--line:#38362f;--card:#2a2925;--accent:#a9b99a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+nav{max-width:720px;margin:0 auto;padding:18px 16px 0;display:flex;gap:8px;font:14px system-ui,sans-serif}
+nav a{color:var(--sub);text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--line);background:var(--card)}
+main{max-width:720px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:28px;margin:0 0 6px;font-weight:600}
+p.sub{color:var(--sub);font:15px/1.6 system-ui,sans-serif;margin:0 0 26px}
+.step{display:flex;gap:14px;margin-bottom:18px}
+.n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font:600 14px system-ui,sans-serif;margin-top:2px}
+.step h2{font-size:17px;margin:4px 0 4px;font-weight:600}
+.step p{margin:0;color:var(--sub);font:14px/1.55 system-ui,sans-serif}
+h3{font:600 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:34px 0 12px}
+.apps{display:grid;gap:10px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.app b{font-size:15px}
+.app small{display:block;color:var(--sub);font:12px/1.4 system-ui,sans-serif;margin-top:2px}
+.app .go{color:var(--accent);font:13px system-ui,sans-serif;white-space:nowrap}
+.soon{opacity:.75}
+.soon .go{color:var(--sub)}
+.cta{margin-top:32px;text-align:center}
+.cta a{display:inline-block;font:600 15px system-ui,sans-serif;padding:12px 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none}
+.foot{margin-top:36px;text-align:center;color:var(--sub);font:12px system-ui,sans-serif}
+.foot a{color:var(--sub)}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/">Sign up</a>
+  <a href="/how-it-works.html" class="on">How it works</a>
+</nav>
+<main>
+  <h1>How it works</h1>
+  <p class="sub">Daily Calm is a short email series that builds a small, real stress-relief habit — then points you at simple tools that make it stick.</p>
+
+  <div class="step"><div class="n">1</div><div><h2>You sign up</h2><p>Just your email. The first tip arrives the next morning — a single small thing you can do in under a minute.</p></div></div>
+  <div class="step"><div class="n">2</div><div><h2>You get a daily tip</h2><p>Each email is one practical idea: a breathing pattern, a tiny reset for a busy afternoon, a gentler way to end the day. Short enough to read in line for coffee.</p></div></div>
+  <div class="step"><div class="n">3</div><div><h2>The series finds your rhythm</h2><p>Over the first couple of weeks, the tips follow a loose arc — breathe, notice, pause, rest — so the practice builds instead of repeating itself.</p></div></div>
+  <div class="step"><div class="n">4</div><div><h2>You meet the calm apps</h2><p>When a tip pairs well with one of our free tools, the email links to it. No accounts required for most — they just open and work.</p></div></div>
+
+  <h3>The calm apps</h3>
+  <div class="apps">
+    <a class="app" href="https://breath.stickaroundlife.shop"><span><b>Stillpoint</b><small>Guided breathing exercises with a visual pace to follow</small></span><span class="go">Open →</span></a>
+    <a class="app" href="https://drift.stickaroundlife.shop"><span><b>Drift</b><small>Sleep soundscapes for winding down at night</small></span><span class="go">Open →</span></a>
+    <a class="app" href="https://journal.stickaroundlife.shop"><span><b>StickAroundLife Journal</b><small>A private daily journal with gentle streak tracking</small></span><span class="go">Open →</span></a>
+    <a class="app" href="https://calm-quote-maker.vercel.app"><span><b>Calm Quote Maker</b><small>Generate calm quote cards to save or share</small></span><span class="go">Open →</span></a>
+    <!-- TBD: more calm apps as they launch -->
+  </div>
+
+  <div class="cta"><a href="/">Get the daily tip</a></div>
+  <p class="foot">From <a href="https://journal.stickaroundlife.shop">StickAroundLife</a> — small tools for a calmer day.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Calm — one small tip to lower your stress</title>
+<meta name="description" content="A short, practical stress tip in your inbox each morning. One slow breath at a time.">
+<style>
+:root{--bg:#f8f7f2;--ink:#2b2a26;--sub:#7d7a6c;--line:#e2e0d4;--card:#fffefb;--accent:#6f8460;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1b;--ink:#f1efe6;--sub:#a5a292;--line:#38362f;--card:#2a2925;--accent:#a9b99a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+nav{max-width:720px;margin:0 auto;padding:18px 16px 0;display:flex;gap:8px;font:14px system-ui,sans-serif}
+nav a{color:var(--sub);text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--line);background:var(--card)}
+main{max-width:720px;margin:0 auto;padding:28px 16px 48px}
+.hero{text-align:center;padding:32px 0 8px}
+.hero .rule{width:64px;height:3px;background:var(--accent);margin:0 auto 26px;border-radius:2px;opacity:.7}
+h1{font-size:32px;margin:0 0 12px;font-weight:600;line-height:1.25}
+.hero p.sub{color:var(--sub);font:16px/1.6 system-ui,sans-serif;max-width:480px;margin:0 auto 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 22px;max-width:480px;margin:0 auto}
+form{display:flex;flex-direction:column;gap:10px}
+input[type=email]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Georgia,serif}
+button{font:600 15px system-ui,sans-serif;padding:12px 18px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+.fine{color:var(--sub);font:12px/1.5 system-ui,sans-serif;margin:12px 0 0;text-align:center}
+#msg{min-height:20px;color:var(--accent);font:14px system-ui,sans-serif;text-align:center;margin-top:4px}
+#msg.err{color:#b0563e}
+.examples{max-width:480px;margin:28px auto 0;display:grid;gap:10px}
+.tip{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;font:14px/1.55 Georgia,serif;color:var(--ink)}
+.tip span{display:block;color:var(--sub);font:11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.foot{max-width:480px;margin:36px auto 0;text-align:center;color:var(--sub);font:12px system-ui,sans-serif}
+.foot a{color:var(--sub)}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="on">Sign up</a>
+  <a href="/how-it-works.html">How it works</a>
+</nav>
+<main>
+  <div class="hero">
+    <div class="rule"></div>
+    <h1>One calm minute,<br>every morning.</h1>
+    <p class="sub">A short, practical tip in your inbox each day — something small you can actually do to lower your stress. No noise, no guilt.</p>
+  </div>
+  <div class="card">
+    <form id="f" novalidate>
+      <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      <button id="btn" type="submit">Send me the daily tip</button>
+      <div id="msg" role="status"></div>
+    </form>
+    <p class="fine">Free. Unsubscribe anytime. We only use your email to send the tips.</p>
+  </div>
+  <div class="examples">
+    <div class="tip"><span>Example tip</span>When everything speeds up, let your exhale be the slowest thing in the room. Try one long, slow exhale right now.</div>
+    <div class="tip"><span>Example tip</span>Pick one thing that's been nagging you and set a timer for five minutes. You're allowed to stop when it rings.</div>
+    <div class="tip"><span>Example tip</span>Rest is not a reward. It's part of the work. Put the day down for a minute — it'll be there when you get back.</div>
+  </div>
+  <p class="foot">From <a href="https://journal.stickaroundlife.shop">StickAroundLife</a> — small tools for a calmer day.</p>
+</main>
+<script>
+const SUPA_URL="https://yecqwsngdgtyruobaicd.supabase.co";
+const SUPA_KEY="sb_publishable_v9IUMfOMj4C_ygkLj0aGzg_kkHB3mh6";
+const f=document.getElementById("f"),btn=document.getElementById("btn"),msg=document.getElementById("msg"),email=document.getElementById("email");
+f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const v=email.value.trim();
+  msg.className="";msg.textContent="";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.className="err";msg.textContent="That email doesn't look right.";return}
+  btn.disabled=true;btn.textContent="Joining…";
+  try{
+    const r=await fetch(SUPA_URL+"/rest/v1/stress_tip_subscribers",{
+      method:"POST",
+      headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
+      body:JSON.stringify({email:v.toLowerCase(),source:"stress.stickaroundlife.shop"})
+    });
+    if(r.ok||r.status===201){msg.textContent="You're in — first tip lands tomorrow morning. 🌿";f.reset()}
+    else if(r.status===409){msg.textContent="You're already on the list. See you tomorrow morning."}
+    else{msg.className="err";msg.textContent="Something went wrong. Try again in a moment."}
+  }catch(err){msg.className="err";msg.textContent="Couldn't reach the server. Check your connection and try again."}
+  btn.disabled=false;btn.textContent="Send me the daily tip";
+});
+</script>
+</body>
+</html>
